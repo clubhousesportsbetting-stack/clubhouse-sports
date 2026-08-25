@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clubhouse Sports • Owner Controlled</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">💎 CLUBHOUSE <span>SPORTS</span></div>
+  <nav>
+    <button onclick="show('home')">Home</button>
+    <button onclick="show('games')">Games</button>
+    <button id="managerNav" class="hidden" onclick="show('manager')">👑 Manager</button>
+  </nav>
+  <div class="account"><span id="userLabel">Guest</span><button id="authBtn" class="login" onclick="openAuth()">Login</button></div>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <img src="/clubhouse-logo.jpg" alt="Clubhouse Sports">
+    <div>
+      <div class="eyebrow">OWNER CONTROL • LIVE GAME DAY</div>
+      <h1>WELCOME TO THE CLUBHOUSE</h1>
+      <p>Create and play football squares with your crew. You control the games; players only claim squares and follow the action.</p>
+      <button class="primary" onclick="show('games')">VIEW GAMES 🏈</button>
+    </div>
+  </div>
+  <div class="statbar"><div><b id="gameCount">0</b><span>Games</span></div><div><b id="openCount">0</b><span>Open</span></div><div><b id="playerCount">0</b><span>Players</span></div></div>
+  <h2>YOUR CLUBHOUSE</h2>
+  <div class="cards">
+    <article onclick="show('games')"><img src="/nfl-squares.jpg"><h3>🏈 NFL SQUARES</h3><p>Claim your square and follow the live board.</p></article>
+    <article onclick="show('games')"><img src="/college-squares.jpg"><h3>🎓 COLLEGE SQUARES</h3><p>Join a game created by the Clubhouse owner.</p></article>
+  </div>
+</section>
+
+<section id="games" class="page">
+  <div class="sectionHead"><div><div class="eyebrow">LIVE GAME CENTER</div><h1>Games</h1><p class="sub">Only the owner can create or manage games.</p></div><button class="secondary" onclick="loadGames()">↻ Refresh</button></div>
+  <div id="gameList" class="gameList"></div>
+  <div id="gameEmpty" class="empty hidden">No games yet. The owner can create the first game from the Manager dashboard.</div>
+</section>
+
+<section id="game" class="page">
+  <div class="gameHead"><div><span class="tag" id="gameType">NFL</span><h1 id="matchup">CLUBHOUSE GAME DAY</h1><p id="gameStatus">Loading…</p></div><button class="secondary" onclick="show('games')">← Back</button></div>
+  <div class="boardWrap">
+    <div class="numbers topNumbers" id="topNumbers"></div>
+    <div class="boardArea"><div class="teamSide" id="team1">TEAM 1</div><div id="board" class="board"></div></div>
+    <div class="teamBottom" id="team2">TEAM 2</div>
+  </div>
+  <div class="gamePanels">
+    <div class="panel"><h3>🏆 SCOREBOARD</h3><div id="scoreView" class="scoreView"></div></div>
+    <div class="panel"><h3>GAME DETAILS</h3><p>Price per square: <strong id="priceView">$0</strong></p><p>Numbers: <strong id="numbersState">Not drawn</strong></p><p>Game code: <strong id="codeView">—</strong></p><p class="muted">Players can only claim open squares. Manager controls the board.</p></div>
+  </div>
+</section>
+
+<section id="manager" class="page">
+  <div class="sectionHead"><div><div class="eyebrow">OWNER ONLY</div><h1>👑 GAME MANAGER</h1><p class="sub">Create, control, lock and score every Clubhouse game.</p></div></div>
+  <div class="managerGrid">
+    <div class="managerBox">
+      <h3>Create New Game</h3>
+      <label>Game Type<select id="newType"><option>NFL</option><option>COLLEGE</option></select></label>
+      <label>Team 1<input id="newTeam1" placeholder="Team 1"></label>
+      <label>Team 2<input id="newTeam2" placeholder="Team 2"></label>
+      <label>Price Per Square<input id="newPrice" type="number" min="0" step="1" value="10"></label>
+      <button class="primary" onclick="createGame()">CREATE GAME 🏈</button>
+    </div>
+    <div class="managerBox">
+      <h3>Owner Tools</h3>
+      <p>🔐 Your Manager access is protected on the server.</p>
+      <p>🎲 Draw numbers once per game.</p>
+      <p>📊 Update quarter/final scores.</p>
+      <p>🔒 Lock the board when selections are closed.</p>
+      <p>🗑️ Delete games you no longer need.</p>
+    </div>
+  </div>
+  <h2>Your Games</h2><div id="managerGames" class="managerGames"></div>
+</section>
+</main>
+
+<div id="authModal" class="modal hidden">
+  <div class="modalCard">
+    <button class="close" onclick="closeAuth()">×</button>
+    <div class="eyebrow">CLUBHOUSE ACCOUNT</div>
+    <h2 id="authTitle">Login</h2>
+    <label>Username<input id="authUser" autocomplete="username"></label>
+    <label>Password<input id="authPass" type="password" autocomplete="current-password"></label>
+    <button class="primary full" onclick="submitAuth()">Continue</button>
+    <button class="linkBtn" id="toggleAuth" onclick="toggleAuthMode()">Create player account</button>
+    <p id="authMsg" class="error"></p>
+  </div>
+</div>
+
+<footer>© 2026 CLUBHOUSE SPORTS • OWNER CONTROLLED FOOTBALL SQUARES</footer>
+<script src="/app.js"></script>
+</body></html>
