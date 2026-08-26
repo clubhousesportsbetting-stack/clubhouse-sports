@@ -4,7 +4,10 @@ const fs = require("fs");
 const crypto = require("crypto");
 const { Pool } = require("pg");
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000; const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false }
+});
 const DATA_DIR = path.join(__dirname, "data");
 const DB_FILE = path.join(DATA_DIR, "clubhouse.json");
 const SESSION_TTL = 1000 * 60 * 60 * 24 * 7;
